@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Perfil LinkedIn — Modelo</title>
+  <style>
+    :root{
+      --bg:#f0f4f9;
+      --card:#ffffff;
+      --accent:#0a66c2; /* Azul LinkedIn */
+      --muted:#6b7280;
+      --radius:14px;
+      --shadow:0 8px 22px rgba(0,0,0,.08);
+      font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      background:linear-gradient(135deg,#e8f0fa,#f7fbff);
+      padding:32px;
+      display:flex;
+      justify-content:center;
+      color:#111;
+    }
+    .profile{
+      width:100%;
+      max-width:1100px;
+      display:grid;
+      grid-template-columns:320px 1fr;
+      gap:28px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--shadow);
+      transition:transform .25s, box-shadow .25s;
+    }
+    .card:hover{
+      transform:translateY(-2px);
+      box-shadow:0 12px 26px rgba(0,0,0,.12);
+    }
+
+    /* Foto */
+    .photo{
+      position:relative;
+      width:100%;
+      aspect-ratio:1/1;
+      border-radius:var(--radius);
+      overflow:hidden;
+      background:#dbeafe;
+    }
+    .photo img{
+      width:100%;height:100%;object-fit:cover;
+    }
+    .name{
+      margin-top:14px;font-size:22px;font-weight:700;
+    }
+    .role{color:var(--muted);font-size:15px;margin-top:6px}
+    .location{font-size:14px;color:var(--muted);margin-top:10px}
+
+    .cta{display:flex;gap:10px;margin-top:18px}
+    .btn{
+      flex:1;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      cursor:pointer;
+      font-weight:600;
+      font-size:14px;
+      transition:background .25s, transform .2s;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-outline{background:transparent;border:1px solid #dbeafe;color:var(--accent)}
+
+    .section{margin-top:24px}
+    .section h4{margin-bottom:12px;font-size:14px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+    .pill{display:inline-block;background:#eff6ff;color:#0a66c2;padding:6px 12px;border-radius:999px;font-size:13px;margin:4px 6px 0 0;font-weight:500}
+
+    .contact-list{display:flex;flex-direction:column;gap:10px;font-size:14px}
+    .contact-item{color:#333}
+    .contact-item a{color:var(--accent);text-decoration:none}
+
+    .headline{background:linear-gradient(90deg, rgba(10,102,194,0.09), rgba(10,102,194,0.03));}
+    .headline h1{margin:0;font-size:24px;line-height:1.4}
+    .headline p{margin-top:6px;color:var(--muted);line-height:1.5}
+
+    .summary{line-height:1.6;color:#222;font-size:15px}
+
+    .experience{display:flex;flex-direction:column;gap:16px}
+    .exp-item{padding:18px;border-radius:var(--radius);border:1px solid #eef2f7;background:linear-gradient(180deg,#fff,#f9fbff)}
+    .exp-item .title{font-weight:700;font-size:15px;color:#0a1f33}
+    .exp-item .meta{font-size:13px;color:var(--muted);margin-top:6px}
+    .exp-item p{margin-top:10px;color:#333;line-height:1.5;font-size:14px}
+
+    .skills{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .skill .label{font-size:13px;color:var(--muted);margin-bottom:6px}
+    .bar{height:10px;background:#e1ebfa;border-radius:999px;overflow:hidden}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#3ba4ff)}
+
+    @media (max-width:880px){
+      .profile{grid-template-columns:1fr;padding:0 12px}
+      .skills{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <main class="profile" role="main">
+    <!-- Left column -->
+    <aside class="card" aria-label="Coluna lateral">
+      <div class="photo">
+        <img src="https://via.placeholder.com/600x600.png?text=Foto" alt="Foto do perfil" />
+      </div>
+      <div class="name">Gabriel Jorge Coutinho</div>
+      <div class="role">Desenvolvedor Front-end • React • UX</div>
+      <div class="location">São Paulo, Brasil · 500+ conexões</div>
+
+      <div class="cta">
+        <button class="btn btn-primary">Conectar</button>
+        <button class="btn btn-outline">Mensagem</button>
+      </div>
+
+      <div class="section">
+        <h4>Contato</h4>
+        <div class="contact-list">
+          <div class="contact-item">✉️ <a href="mailto:gabriel@example.com">gabriel@example.com</a></div>
+          <div class="contact-item">🔗 <a href="https://github.com/seuusuario">github.com/seuusuario</a></div>
+          <div class="contact-item">🌐 <a href="https://seuportfolio.com">seuportfolio.com</a></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h4>Competências</h4>
+        <div class="pill">HTML</div>
+        <div class="pill">CSS</div>
+        <div class="pill">JavaScript</div>
+        <div class="pill">React</div>
+      </div>
+
+      <div class="section">
+        <h4>Formação</h4>
+        <div style="font-weight:700">Bach. Ciência da Computação</div>
+        <div style="color:var(--muted);font-size:13px">Universidade Exemplo — 2020</div>
+      </div>
+    </aside>
+
+    <!-- Right column -->
+    <section>
+      <div class="headline card">
+        <h1>Desenvolvedor Front-end | Experiência em React, animações e apps responsivos</h1>
+        <p>Ajudo times a transformar ideias em interfaces rápidas, acessíveis e bonitas. Atualmente focado em performance e UX.</p>
+      </div>
+
+      <div class="card summary">
+        <h4 style="color:var(--muted);margin-bottom:10px">Sobre</h4>
+        <p>Sou desenvolvedor com X anos de experiência em aplicações web. Tenho experiência em React, integração com APIs, testes, e criação de UIs responsivas e acessíveis. Busco oportunidades para trabalhar em projetos que valorizem código limpo e boas práticas de engenharia.</p>
+      </div>
+
+      <div class="card experience">
+        <h4 style="color:var(--muted);margin-bottom:12px">Experiência</h4>
+
+        <article class="exp-item">
+          <div class="title">Front-end Developer — Empresa Exemplo</div>
+          <div class="meta">Jan 2022 — Presente · São Paulo</div>
+          <p>Desenvolvi componentes React reutilizáveis, otimizei rotas e carregamento de assets, implementei testes unitários e E2E e melhorei a pontuação de performance em 30%.</p>
+        </article>
+
+        <article class="exp-item">
+          <div class="title">Desenvolvedor Júnior — Startup X</div>
+          <div class="meta">Fev 2020 — Dez 2021 · Remoto</div>
+          <p>Participei do desenvolvimento do produto principal, criei páginas responsivas, e trabalhei junto ao time de design para melhorar a usabilidade.</p>
+        </article>
+      </div>
+
+      <div class="card section">
+        <h4>Habilidades técnicas</h4>
+        <div class="skills">
+          <div class="skill">
+            <div class="label">React</div>
+            <div class="bar"><i style="width:88%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="label">JavaScript (ES6+)</div>
+            <div class="bar"><i style="width:85%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="label">HTML &amp; CSS</div>
+            <div class="bar"><i style="width:92%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="label">Acessibilidade (a11y)</div>
+            <div class="bar"><i style="width:70%"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card section">
+        <h4>Idiomas</h4>
+        <div class="pill">Português — Nativo</div>
+        <div class="pill">Inglês — Avançado</div>
+      </div>
+
+    </section>
+  </main>
+</body>
+</html>
